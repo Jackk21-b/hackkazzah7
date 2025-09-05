@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kazzah Hacking</title>
+<style>
+  body {
+    margin: 0;
+    font-family: monospace;
+    background: #000;
+    color: #00ff00;
+  }
+  #login, #terminal {
+    max-width: 700px;
+    margin: 60px auto;
+    padding: 20px;
+    border: 1px solid #00ff00;
+    border-radius: 5px;
+    position: relative;
+  }
+  h1 {
+    text-align: center;
+    margin-bottom: 20px;
+    position: relative;
+    z-index: 2;
+  }
+  .judul-container {
+    position: relative;
+    text-align: center;
+    overflow: hidden;
+  }
+  .judul-container img {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 80px;
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.8);
+    z-index: 1;
+    animation: fadeIn 2s forwards;
+  }
+  @keyframes fadeIn {
+    0% { opacity: 0; transform: translate(-50%, -50%) scale(0.8);}
+    100% { opacity: 0.2; transform: translate(-50%, -50%) scale(1);}
+  }
+  input {
+    width: 100%;
+    padding: 8px;
+    margin: 5px 0;
+    background: #111;
+    border: 1px solid #00ff00;
+    color: #00ff00;
+    font-family: monospace;
+  }
+  button {
+    width: 100%;
+    padding: 8px;
+    background: #00ff00;
+    border: none;
+    color: #000;
+    font-weight: bold;
+    cursor: pointer;
+  }
+  button:hover { opacity: 0.8; }
+  #terminal { display: none; }
+  #output {
+    white-space: pre-wrap;
+    height: 320px;
+    overflow-y: auto;
+    font-size: 14px;
+  }
+  #inputLine {
+    display: flex;
+    margin-top: 10px;
+  }
+  #cmd {
+    flex: 1;
+    padding: 8px;
+    background: #111;
+    border: 1px solid #00ff00;
+    color: #00ff00;
+    font-family: monospace;
+  }
+  .animated-color {
+    background: linear-gradient(45deg, #00ff00 0%, #ff0000 50%, #00ff00 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-size: 200% 200%;
+    animation: sweep 2s linear infinite;
+  }
+  @keyframes sweep { 0% {background-position:0 0;} 100%{background-position:100% 100%;} }
+  .credit { color: #00ff00; font-size: 12px; margin-top: 5px; }
+  .loading { color: #00ff00; font-weight: bold; margin-top:5px; }
+  .complete { font-size: 40px; color: #ff0000; text-align: center; margin-top:20px; }
+  .warning { font-size: 20px; color: #ff0000; text-align:center; margin-top:5px; }
+  .world-map { display:block; margin:10px auto; width:90%; max-width:600px; filter: hue-rotate(0deg) brightness(0.5) sepia(1) saturate(10) contrast(2); }
+</style>
+</head>
+<body>
+<div id="login">
+  <div class="judul-container">
+    <h1 class="animated-color">🔐 Kazzah Hacking Login</h1>
+  </div>
+  <label>Username:</label>
+  <input type="text" id="username" placeholder="Masukkan username">
+  <label>Kode Akses:</label>
+  <input type="password" id="code" placeholder="Masukkan kode">
+  <button onclick="cekLogin()">Masuk</button>
+  <p id="info" style="color:red; text-align:center;"></p>
+</div>
+
+<div id="terminal">
+  <div class="judul-container">
+    <h1 id="judul-terminal" class="animated-color">💻 Kazzah Hacking Terminal</h1>
+    <img src="https://i.postimg.cc/Jhzy6hRG/images-6.jpg" alt="Anonymous">
+  </div>
+  <div id="output"></div>
+  <div id="credit" class="credit"></div>
+  <div id="inputLine">
+    <input type="text" id="cmd" placeholder=">">
+  </div>
+</div>
+
+<script>
+const usernameValid = "kazzahofc";
+const codeValid = "kingjack";
+
+const loginDiv = document.getElementById("login");
+const terminalDiv = document.getElementById("terminal");
+const judul = document.getElementById("judul-terminal");
+const output = document.getElementById("output");
+const credit = document.getElementById("credit");
+const cmdInput = document.getElementById("cmd");
+
+function cekLogin() {
+  const user = document.getElementById("username").value.trim();
+  const code = document.getElementById("code").value.trim();
+  const info = document.getElementById("info");
+  if(user === usernameValid && code === codeValid) {
+    loginDiv.style.display = "none";
+    terminalDiv.style.display = "block";
+
+    judul.textContent = "💻 Kazzah Hacking";
+
+    const welcomeText = "Hai KingJack, Selamat Datang Di Kazzah Hacking.\nSilahkan masukkan command untuk melakukan peretasan nya\n";
+    const creditText = "Kazzah Hacking Ini Di Buat Oleh King-Jack, Jika Ingin Membuat Peretasan Dengan Meng Atas Nama Kan Anda Silahkan Hubungi 081532210923";
+
+    typeText(welcomeText + "\n" + creditText, output, 30);
+  } else {
+    info.textContent = "Username atau kode salah!";
+  }
+}
+
+function typeText(text, element, speed, callback) {
+  let i=0;
+  function typing(){
+    if(i<text.length){
+      element.textContent += text.charAt(i);
+      element.scrollTop = element.scrollHeight;
+      i++;
+      setTimeout(typing, speed);
+    } else { if(callback) callback(); }
+  }
+  typing();
+}
+
+function kodeAcak(panjang){
+  const karakter = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*()_+{}[]<>";
+  let hasil = "";
+  for(let i=0;i<panjang;i++){hasil+=karakter.charAt(Math.floor(Math.random()*karakter.length));}
+  return hasil;
+}
+
+function prosesRetas(callback){
+  let counter = 0;
+  const maxLines = 40;
+  const interval = setInterval(()=>{
+    const line = "[" + new Date().toLocaleTimeString() + "] " + kodeAcak(60);
+    output.textContent += "\n" + line;
+    output.scrollTop = output.scrollHeight;
+    counter++;
+    if(counter>=maxLines){
+      clearInterval(interval);
+      if(callback) callback();
+    }
+  },80);
+}
+
+cmdInput.addEventListener("keypress", function(e){
+  if(e.key==="Enter"){
+    const perintah = cmdInput.value.trim();
+    if(perintah){
+      output.textContent += "\n> " + perintah;
+      prosesRetas(showLoading);
+    }
+    cmdInput.value="";
+    output.scrollTop = output.scrollHeight;
+  }
+});
+
+// Loading 0% -> 100%
+function showLoading(){
+  let loadingDiv = document.createElement("div");
+  loadingDiv.className = "loading";
+  output.appendChild(loadingDiv);
+
+  let percent = 0;
+  function updateLoading(){
+    if(percent<=100){
+      loadingDiv.textContent = "Processing [" + percent + "%]";
+      output.scrollTop = output.scrollHeight;
+      percent++;
+      setTimeout(updateLoading, 30);
+    } else {
+      showComplete();
+    }
+  }
+  updateLoading();
+}
+
+// COMPLETE + PETA DUNIA + WARNING
+function showComplete(){
+  let completeDiv = document.createElement("div");
+  completeDiv.className = "complete";
+  completeDiv.textContent = "COMPLETE";
+  output.appendChild(completeDiv);
+
+  let warningDiv = document.createElement("div");
+  warningDiv.className = "warning";
+  warningDiv.textContent = "⚠️WARNING⚠️";
+  output.appendChild(warningDiv);
+
+  let worldMap = document.createElement("img");
+  worldMap.className = "world-map";
+  // peta dunia merah (bisa ganti sesuai URL favorit)
+  worldMap.src = "https://i.postimg.cc/dQXyN3xn/world-map-red.png";
+  output.appendChild(worldMap);
+
+  output.scrollTop = output.scrollHeight;
+}
+</script>
+</body>
+    </html>
